@@ -6,12 +6,12 @@ import { lexicalEditor } from '@payloadcms/richtext-lexical';
 import { Projects } from './collections/Projects';
 import sharp from 'sharp';
 
-import { Media } from './collections/Media';
-import { Services } from './collections/Services';
-import { Team } from './collections/Team';
-import { Testimonials } from './collections/Testimonials';
-import { ContactMessages } from './collections/ContactMessages';
 import { Consultations } from './collections/Consultations';
+
+const databaseUri = process.env.DATABASE_URI?.replace(
+  /([?&]sslmode=)require(?=(&|$))/i,
+  '$1verify-full',
+);
 
 export default buildConfig({
   sharp,
@@ -20,11 +20,6 @@ export default buildConfig({
   },
   collections: [
     Projects,
-    Media,
-    Services,
-    Team,
-    Testimonials,
-    ContactMessages,
     Consultations,
     {
       slug: 'users',
@@ -38,7 +33,7 @@ export default buildConfig({
   editor: lexicalEditor({}),
   db: postgresAdapter({
     pool: {
-      connectionString: process.env.DATABASE_URI || '',
+      connectionString: databaseUri || '',
     },
   }),
   secret: process.env.PAYLOAD_SECRET || '',

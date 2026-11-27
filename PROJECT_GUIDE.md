@@ -112,20 +112,17 @@ To add a project using the current CMS workflow:
 
 The CMS uses `CloudinaryUploader` for project cover and gallery fields. That component calls `/api/cloudinary-upload`, which requires a signed-in Payload user, uploads the file to Cloudinary, and writes the returned URL into the field.
 
-## Other CMS collections
+## Payload collections
 
-`src/payload.config.ts` registers these collections:
+`src/payload.config.ts` registers the project CMS and the operational collections used for consultation bookings and admin authentication:
 
 | Collection file | Admin purpose | Used by visible public pages? |
 | --- | --- | --- |
 | `src/collections/Projects.ts` | Project records | Yes, project list and detail pages. Homepage showcase stays static. |
-| `src/collections/Services.ts` | Service descriptions and features | No public page currently fetches this collection. |
-| `src/collections/Team.ts` | Team bios and uploaded portraits | No public page currently fetches this collection. |
-| `src/collections/Testimonials.ts` | Client quotes and ratings | No public page currently fetches this collection. |
-| `src/collections/Media.ts` | Payload-managed uploaded media and image sizes | Used by collections that reference media uploads. Project images instead use Cloudinary URL text fields. |
-| `src/collections/ContactMessages.ts` | Contact message schema | The current contact page instead submits to the consultations collection. |
 | `src/collections/Consultations.ts` | Consultation form submissions and payment status | Yes, forms and payment endpoints create/update these records. |
 | `users` in `src/payload.config.ts` | Payload admin accounts | Used to sign into `/admin`. |
+
+Project cover and gallery images are uploaded to Cloudinary through `CloudinaryUploader`; Payload stores their Cloudinary URLs in each project record. The Media, Services, Team, Testimonials, and ContactMessages collection files are not registered in Payload.
 
 The presence of a collection in the admin does not automatically make its content appear on the website. A page must explicitly fetch and render it.
 
@@ -133,7 +130,7 @@ The presence of a collection in the admin does not automatically make its conten
 
 Both `src/app/(app)/contact/page.tsx` and `src/app/(app)/consultation/page.tsx` currently post form data to `/api/create-consultation`. That endpoint is implemented in `src/app/api/create-consultation/route.ts` and creates a `consultations` record with `pending_payment` status.
 
-The pages then call `/api/mock-payment` (`src/app/api/mock-payment/route.ts`). This is a simulated payment path. It changes the consultation to `paid_pending` and can send email/WhatsApp notifications if those environment variables are configured.
+The pages then call `/api/mock-payment` (`src/app/api/mock-payment/route.ts`). This is a simulated payment path. It changes the consultation to `paid_pending` and records a `mock_txn_` payment ID without sending email or WhatsApp notifications.
 
 There are also real Razorpay-related server routes:
 

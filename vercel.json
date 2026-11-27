@@ -1,0 +1,5 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "if [ -n \"$npm_config_cache_dir\" ]; then export npm_config_cache=\"$npm_config_cache_dir\"; fi; unset npm_config_cache_dir; npm ci",
+  "buildCommand": "if [ -n \"$npm_config_cache_dir\" ]; then export npm_config_cache=\"$npm_config_cache_dir\"; fi; unset npm_config_cache_dir; npm run build"
+}
