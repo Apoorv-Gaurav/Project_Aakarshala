@@ -39,14 +39,14 @@ export default function ConsultationPage() {
       
       const data = await res.json()
       
-      if (!res.ok) throw new Error(data.error || 'Failed to create order')
+      if (!res.ok) throw new Error(data.error || 'Could not save your consultation. Check the server logs.')
       
       setPendingConsultationId(data.consultationId)
       setShowMockPayment(true)
       
     } catch (error) {
       console.error(error)
-      alert('Something went wrong. Please try again.')
+      alert(error instanceof Error ? error.message : 'Could not save your consultation. Check the server logs.')
     } finally {
       setIsSubmitting(false)
     }
@@ -61,16 +61,12 @@ export default function ConsultationPage() {
         body: JSON.stringify({ consultationId: pendingConsultationId, success }),
       })
       
-      if (res.ok) {
-        window.location.href = `/consultation/success?id=${pendingConsultationId}`
-      } else {
-        alert('Payment failed. Please try again.')
-        setShowMockPayment(false)
-      }
+      const data = await res.json()
+      if (!res.ok) throw new Error(data.error || 'Could not save the test payment. Check the server logs.')
+      window.location.href = `/consultation/success?id=${pendingConsultationId}&testPayment=1`
     } catch (error) {
       console.error(error)
-      alert('Payment simulation failed.')
-      setShowMockPayment(false)
+      alert(error instanceof Error ? error.message : 'Could not save the test payment. Check the server logs.')
     } finally {
       setIsSubmitting(false)
     }
@@ -177,9 +173,9 @@ export default function ConsultationPage() {
               exit={{ opacity: 0, scale: 0.95 }}
               className="bg-card w-full max-w-md p-8 rounded-2xl shadow-2xl border border-border relative"
             >
-              <h2 className="text-2xl font-bold mb-4 text-center">Payment Simulation</h2>
+              <h2 className="text-2xl font-bold mb-4 text-center">Test Payment</h2>
               <p className="text-muted-foreground text-center mb-8">
-                Since Razorpay is disabled, choose an outcome to simulate the payment process.
+                No real money will be charged. Passing this test saves the consultation and a test payment record to the database.
               </p>
               
               <div className="space-y-4">
@@ -190,7 +186,7 @@ export default function ConsultationPage() {
                   className="w-full flex items-center justify-center space-x-2 bg-green-600 hover:bg-green-700 text-white py-3 rounded-xl font-medium transition-colors disabled:opacity-70"
                 >
                   <CheckCircle className="w-5 h-5" />
-                  <span>Pass Payment</span>
+                  <span>Pass Test Payment</span>
                 </button>
                 <button 
                   type="button"

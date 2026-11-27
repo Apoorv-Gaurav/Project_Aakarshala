@@ -4,7 +4,7 @@ import { useRef } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
-import { FaLinkedin } from 'react-icons/fa'
+import { FaFacebookF, FaLinkedin, FaPinterestP } from 'react-icons/fa'
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -254,10 +254,7 @@ export default function AboutPage() {
           </motion.div>
 
           <div className="space-y-16 md:space-y-24">
-            {[
-              { name: 'Amit Verma', role: 'Founder & Principal Architect', desc: 'Amit Verma leads Aakarshala with a vision rooted in timeless design, thoughtful craftsmanship, and client-centric architecture. His approach combines creativity with technical excellence to create spaces that are elegant, practical, and enduring.', img: "https://res.cloudinary.com/dpr8jejse/image/upload/v1781905617/profile_1_npxnt3.jpg", linkedin: "https://www.linkedin.com/in/amit-verma-2a4893102?utm_source=share_via&utm_content=profile&utm_medium=member_android" },
-            ].map((person, i) => (
-              <div key={i} className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 lg:gap-16 items-center">
+              <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 lg:gap-16 items-center">
                 <motion.div
                   variants={fadeUp}
                   initial="hidden"
@@ -266,8 +263,8 @@ export default function AboutPage() {
                   className="md:col-span-5 relative h-[350px] md:h-[500px] lg:h-[600px] rounded-2xl lg:rounded-[2rem] overflow-hidden shadow-md group cursor-pointer"
                 >
                   <Image
-                    src={person.img}
-                    alt={person.name}
+                    src="https://res.cloudinary.com/dpr8jejse/image/upload/v1781905617/profile_1_npxnt3.jpg"
+                    alt="Amit Verma"
                     fill
                     className="object-cover group-hover:scale-105 transition-transform duration-1000 ease-out"
                     sizes="(max-width: 768px) 100vw, 40vw"
@@ -282,64 +279,68 @@ export default function AboutPage() {
                   viewport={{ once: false, margin: "-80px" }}
                   className="md:col-span-7 px-0 md:px-0"
                 >
-                  <h3 className="text-2xl md:text-3xl lg:text-5xl font-heading font-bold mb-2 md:mb-4">{person.name}</h3>
+                  <h3 className="text-2xl md:text-3xl lg:text-5xl font-heading font-bold mb-2 md:mb-4">Amit Verma</h3>
                   <div className="mb-4 md:mb-6">
-                    <p className="text-xs md:text-sm uppercase tracking-widest text-accent font-semibold">{person.role}</p>
+                    <p className="text-xs md:text-sm uppercase tracking-widest text-accent font-semibold">Founder &amp; Principal Architect</p>
                   </div>
-                  <p className="text-base md:text-lg lg:text-xl text-foreground/70 leading-relaxed font-light">{person.desc}</p>
-                  {person.linkedin && (
-                    <div className="mt-6 md:mt-8">
-                      <a href={person.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 text-xs md:text-sm uppercase tracking-widest font-semibold text-foreground/60 hover:text-foreground transition-colors group" title={`Connect with ${person.name} on LinkedIn`}>
-                        <span className="p-2.5 border border-border/50 rounded-full group-hover:border-accent group-hover:text-accent transition-colors duration-500">
-                          <FaLinkedin className="w-4 h-4" />
-                        </span>
-                        <span className="group-hover:text-accent transition-colors duration-500">LinkedIn</span>
-                      </a>
-                    </div>
-                  )}
+                  <p className="text-base md:text-lg lg:text-xl text-foreground/70 leading-relaxed font-light">Ar. Amit Verma, the Founder and Principal Architect of Aakarshala, brings over 15 years of experience in the field of architecture and design. He completed his Bachelor's in Architecture from the Faculty of Architecture, Integral University, Lucknow, in 2013. His professional journey spans architectural design, 3D visualization, heritage projects, and multidisciplinary design practices. His design approach reflects a passion for creating thoughtful, functional, and aesthetically meaningful spaces that bring people and architecture together.</p>
+
+                  <div className="mt-6 md:mt-8 flex flex-wrap gap-3">
+                    <a href="https://www.linkedin.com/in/amit-verma-2a4893102?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" aria-label="Amit Verma on LinkedIn" title="LinkedIn" className="p-2.5 border border-border/50 rounded-full text-foreground/60 hover:border-accent hover:text-accent transition-colors duration-500">
+                      <FaLinkedin className="w-4 h-4" />
+                    </a>
+                    <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Amit Verma on Facebook" title="Facebook" className="p-2.5 border border-border/50 rounded-full text-foreground/60 hover:border-accent hover:text-accent transition-colors duration-500">
+                      <FaFacebookF className="w-4 h-4" />
+                    </a>
+                    <a href="https://www.pinterest.com/" target="_blank" rel="noopener noreferrer" aria-label="Amit Verma on Pinterest" title="Pinterest" className="p-2.5 border border-border/50 rounded-full text-foreground/60 hover:border-accent hover:text-accent transition-colors duration-500">
+                      <FaPinterestP className="w-4 h-4" />
+                    </a>
+                  </div>
                 </motion.div>
               </div>
-            ))}
           </div>
         </div>
       </section>
 
-      {/* ─── 8. Experience Section ─── */}
-      <section className="py-16 md:py-24 lg:py-32 px-4 md:px-8 bg-neutral-50 dark:bg-neutral-900 border-t border-border/50 overflow-hidden">
+      {/* ─── 8. Our Team ─── */}
+      <section className="py-16 md:py-24 px-4 md:px-8 bg-[#FDFBF7] dark:bg-neutral-950 border-t border-border/50">
         <div className="container mx-auto max-w-7xl">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 md:gap-16 lg:gap-24 items-center">
-            <motion.div
-              variants={fadeUp}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: false, margin: "-80px" }}
-              className="relative h-[350px] md:h-[500px] lg:h-[600px] rounded-2xl lg:rounded-[2.5rem] overflow-hidden shadow-2xl group"
-            >
-              <Image
-                src={"https://res.cloudinary.com/dpr8jejse/image/upload/v1781906286/__2_xskksr.jpg"}
-                alt="Experience"
-                fill
-                className="object-cover group-hover:scale-105 transition-transform duration-1000 ease-out"
-                sizes="(max-width: 1024px) 100vw, 50vw"
-              />
-            </motion.div>
-            <motion.div
-              variants={fadeUp}
-              initial="hidden"
-              whileInView="visible"
-              custom={2}
-              viewport={{ once: false, margin: "-80px" }}
-            >
-              <h2 className="font-heading text-3xl md:text-4xl lg:text-6xl font-bold mb-6 md:mb-10">Experience</h2>
-              <div className="space-y-5 md:space-y-6 text-base md:text-lg text-foreground/70 leading-relaxed font-light">
-                <p>
-                  Years of practice and collaboration have shaped a design approach centered around quality, clarity, and trust. Every project—whether residential, commercial, or hospitality—is treated as a unique opportunity to create meaningful environments.
-                </p>
-                <p>
-                  The studio believes in close collaboration, transparent communication, and delivering spaces that continue to inspire long after completion.
-                </p>
-              </div>
-            </motion.div>
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: false }}
+            className="text-center mb-8 md:mb-12"
+          >
+            <div className="flex items-center justify-center gap-4 md:gap-8 mb-2 md:mb-3">
+              <span className="h-px w-16 md:w-32 bg-accent" />
+              <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl font-medium">Our Team</h2>
+              <span className="h-px w-16 md:w-32 bg-accent" />
+            </div>
+            <p className="text-sm md:text-base text-foreground/70 max-w-2xl mx-auto leading-relaxed">
+              A collective of passionate architects and designers, bringing diverse expertise<br className="hidden sm:block" /> together to create spaces that are functional, beautiful, and lasting.
+            </p>
+          </motion.div>
+
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5 md:gap-6">
+            {Array.from({ length: 5 }, (_, i) => (
+              <motion.div
+                key={i}
+                variants={fadeUp}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: false, margin: "-40px" }}
+                transition={{ delay: i * 0.08 }}
+                className="text-center"
+              >
+                <div
+                  aria-hidden="true"
+                  className="aspect-square w-full bg-[#e8e0d9] dark:bg-neutral-800"
+                />
+                <h3 className="mt-3 font-heading text-lg md:text-xl">Team Member</h3>
+                <p className="mt-0.5 text-sm md:text-base text-foreground/60">Designation</p>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>

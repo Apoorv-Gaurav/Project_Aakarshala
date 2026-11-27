@@ -9,6 +9,7 @@ import { Suspense } from 'react'
 function SuccessContent() {
   const searchParams = useSearchParams()
   const id = searchParams.get('id')
+  const isTestPayment = searchParams.get('testPayment') === '1'
 
   return (
     <motion.div 
@@ -19,9 +20,11 @@ function SuccessContent() {
       <div className="flex justify-center mb-6">
         <CheckCircle className="w-20 h-20 text-green-500" />
       </div>
-      <h1 className="text-3xl font-bold mb-4">Booking Confirmed!</h1>
+      <h1 className="text-3xl font-bold mb-4">{isTestPayment ? 'Test Payment Saved!' : 'Booking Confirmed!'}</h1>
       <p className="text-muted-foreground mb-6">
-        Your payment was successful and your consultation has been booked. Our team will contact you shortly with the meeting details.
+        {isTestPayment
+          ? 'The test payment was saved to the database. No real payment was made.'
+          : 'Your payment was successful and your consultation has been booked. Our team will contact you shortly with the meeting details.'}
       </p>
       <div className="bg-neutral-100 dark:bg-neutral-900 p-4 rounded-lg mb-8 text-sm text-left">
         <span className="text-muted-foreground block mb-1">Booking Reference ID:</span>
