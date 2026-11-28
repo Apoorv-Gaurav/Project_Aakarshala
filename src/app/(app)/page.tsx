@@ -90,7 +90,7 @@ export default function HomePage() {
         <motion.div style={{ y }} className="absolute inset-0 z-0">
           <div className="absolute inset-0 bg-black/40 z-10" />
           <Image
-            src="https://res.cloudinary.com/dpr8jejse/image/upload/v1781894216/banner_1_jc2ru7.jpg"
+            src="https://res.cloudinary.com/dpr8jejse/image/upload/v1795874183/Modern_Luxury_Home_at_Sunset_caniin.png"
             alt="Aakarshala Architecture Hero"
             fill
             className="object-cover"
